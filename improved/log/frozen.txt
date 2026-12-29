@@ -1,0 +1,51 @@
+Frozen note, study 4164, "The Politics of AI" (Nicholas Bloom and Christos Makridis, NBER Working Paper 34813, February 2026, revised March 2026)
+Written before any run. Clock (command date, as printed): Tue Dec 29 09:37:41 PST 2026
+
+Version read: NBER Working Paper 34813, "February 2026, Revised March 2026", 37 pages, the copy saved by the census project (sha256 0e8acf2750d9bb616c599f2008206b9552266fc655b9c90be54cfa7470c50e64). Pages below are the printed page numbers.
+
+Main number: the weighted share of workers who use AI at work "daily" or "a few times a week", by party, in the Q1:2026 wave of the Gallup Panel: 30.1 percent of Democrats and 25.0 percent of Republicans (abstract; page 5; page 10; Figure 2, page 19). The gap, 5.1 points, follows from the two.
+Side numbers of the same paragraph (page 10, Figure 2): Q2:2024 13.2 (D) and 9.6 (R); Q2:2025 21.4 and 15.4; Q3:2025 24.4 and 19.8; Q4:2025 27.8 and 22.6. Figure A.2 (page 29), Independents kept as a group of their own: Q1:2026 30.2 (D), 25.1 (R), 28.2 (Independents).
+Route: 3 (key data private, code of ours from the paper). The Gallup Panel answers are not public and the paper does not say how to obtain them. No file of the authors was found (search below). The code never runs on the real answers, so no target is computed. Made-up files never count toward a match. Expected level: 4, mark "our code, never run on the authors' data".
+Why this is not a case of "code adds nothing" (precedent 328): the shares are not a plain crosstab of one wave. Party at each wave comes from a rule that reaches back into the person's earlier answers (Independents allocated by their last Republican or Democrat answer), then a sample filter, an answer recode and survey weights. That chain is what the code writes down. Precedent 328 was already at level 4; this study is at 3.
+
+Match rule (for a future run on the real answers), in the brief's words: within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also pass a wrong variant or "no effect", it must round to the printed digits. Both conditions hold together. Here the targets are printed with one decimal (30.1 and 25.0): each share must lie within 4 percent of its target and round to the printed digit; the gap must have the same sign (Democrats higher).
+
+Inputs the code expects (one file, the Gallup Panel person-wave records as the paper describes them; the real column names are not printed except Q619A, so each name is a setting):
+  person_id   panel member id
+  wave        survey wave label; the order of waves is a setting (2024Q2, 2025Q2, 2025Q3, 2025Q4, 2026Q1), and rows of earlier waves without the AI item may be present: they count for party history only
+  party       answer to the usual Gallup question on party identification (Republican, Democrat or Independent; wording in the paper) (footnote 6, page 9): codes Republican, Democrat, Independent, Other party, Don't know; blank when not asked
+  Q619A       "How often do you use artificial intelligence in your role" (page 8; Table 4 notes, page 26): 1 daily, 2 a few times a week, 3 a few times a month, 4 a few times a year, 5 once a year, 6 less often than once a year, 7 never; other non-blank codes are don't know or refused; blank when not asked
+  age         age in years
+  employment  full time, part time, or other
+  weight      the survey weight Gallup provides for the wave (page 8)
+No input is downloaded. Made-up files only (seeded generator in test/).
+
+Steps, in order (a stranger can compute the number from these alone):
+ 1. Party at each wave. Order each person's rows by the wave order of the settings (never by file row order). A row whose party is Republican or Democrat keeps it. A row whose party is Independent takes the person's most recent Republican or Democrat answer at an EARLIER wave (page 9, paraphrased in the public copy: an Independent at wave t is imputed as Republican or Democrat from the most recent earlier party answer); later answers are never used. A row with Independent and no earlier Republican or Democrat answer is dropped ("For those who only report being Independent, they are discarded"). Rows with Other party, Don't know or blank party are dropped (page 9: "We restrict responses to those who report Republican or Democrat").
+ 2. Sample: age 25 to 65 inclusive, and employment full time or part time (notes of Figure 2, page 19).
+ 3. Outcome: often = 1 when Q619A is 1 or 2; 0 for every other non-blank answer (Table 4 notes, page 26: "equal to 1 if ... categories 1-2 and 0 otherwise"); blank Q619A is left out ("coded missing when the underlying survey item is missing").
+ 4. Share by party and wave: sum of weight times often over sum of weight, among rows kept, in percent. Rows with a blank or non-positive weight are left out and counted in the run log.
+ 5. Headline: wave 2026Q1, Democrat and Republican; gap = Democrat minus Republican.
+
+Choices the paper leaves open, with the option frozen and why (each a named switch in code/settings.json):
+ a. independent_lookback = "most_recent_earlier" (any earlier wave, the latest Republican or Democrat answer). Reason: "most recent non-Independent affiliation" and the discard rule for those who "only report being Independent". Alternative "previous_wave_only" (only the person's immediately preceding row): diagnostic only.
+ b. dont_know_in_base = true (a don't know or refused answer on Q619A counts as 0). Reason: Table 4 notes "0 otherwise", and the 0 to 10 scale codes "Never/Other=0" (page 8). The census reading flagged this as not clearly stated. Alternative false (left out of the base): diagnostic only.
+ c. other_party = "drop" (Other party and Don't know are not allocated). Reason: page 9 allocates only Independents.
+ d. weights = "survey" (the wave weight). Reason: "the observations are weighted" (Figure 2 notes). Alternative "none" for tests only. Table 4 uses unweighted means; the headline is from Figure 2, weighted.
+ e. age_min 25, age_max 65, inclusive; employment kept: full time and part time. Reason: Figure 2 notes.
+ f. independents_own_group = false for the headline; true reproduces Figure A.2's setup (side number only).
+ g. Which weight when Gallup provides more than one, and the exact codes of don't know on Q619A: not printed; settings name them.
+
+Tests that must fail (planted errors, each must make at least one hand-computed tiny test fail):
+ P1 wrong filter: part-time workers dropped (full time only).
+ P2 wrong filter: lower age bound 18 instead of 25.
+ P3 wrong weight: unweighted mean under weights = "survey".
+ P4 wrong merge key or order: an Independent allocated from a LATER answer (look-ahead) as well as earlier ones.
+ P5 wrong order: party history ordered by file row order instead of wave order.
+ P6 wrong aggregation: "often" includes code 3 (a few times a month).
+ P7 wrong key: party history grouped by wave instead of by person.
+Also: a second implementation in plain loops must agree with the main code on the made-up file under every switch combination; a missing file or column must stop the run with a clear message.
+
+What I had already seen before writing this: the whole paper, including every printed share above and Tables 1 to 4. No result of ours exists or can exist on the real answers. The made-up files will be generated without any printed target in them.
+
+Search for materials of the authors (29 December 2026): NBER page of w34813 (abstract; no data or code link in the saved copy), SIEPR page of the paper (only a link to the paper), DataCite search by title (no candidate), GitHub search "politics of AI" and "gallup workforce panel" (nothing of the authors), two web searches (no replication package, no Gallup release of the shares by party). Gallup does not publish Gallup Panel respondent files.

@@ -1,0 +1,13 @@
+Our code, never run on the authors' data.
+setting independent_lookback: most_recent_earlier
+setting dont_know_in_base: True
+setting independents_own_group: False
+setting weights: survey
+setting age_min: 25
+setting age_max: 65
+rows in AI waves: 89703
+rows with a party after allocation: 66893
+rows in the sample (age, employment): 49390
+rows left out for a blank AI answer: 975
+rows left out for a blank or non-positive weight: 237
+rows used: 48178

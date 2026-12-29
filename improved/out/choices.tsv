@@ -1,0 +1,15 @@
+choice	default	alternatives	place in the paper	switch in code/settings.json
+Independents allocated to a party	most recent Republican or Democrat answer at any earlier wave	only the immediately preceding wave	page 9: an Independent at wave t takes the most recent party answer from before t; "those who only report being Independent ... are discarded"	independent_lookback
+Independents with no earlier Republican or Democrat answer	dropped	none	page 9	(rule)
+Later party answers	never used for an earlier wave	none	page 9: "in period t-1"	(rule)
+Other party, Don't know, blank party	dropped	none	page 9: "We restrict responses to those who report Republican or Democrat"; footnote 6	other_party
+Independents as their own group	no (Figure 2)	yes (Figure A.2)	page 11, footnote 7; Figure A.2, page 29	independents_own_group
+Party history order	wave order from the settings, never file row order	none	page 9 (periods t and t-1)	wave_order
+Frequent use	Q619A codes 1 and 2 (daily, a few times a week)	none	page 8; Figure 2 notes; Table 4 notes	ai_use_codes.often
+Don't know or refused on Q619A	counted as 0 (in the base)	left out of the base	Table 4 notes: "0 otherwise"; page 8: "Never/Other=0"; not stated for Figure 2	dont_know_in_base
+Blank Q619A	left out	none	Table 4 notes: "coded missing when the underlying survey item is missing"	(rule)
+Ages	25 to 65 inclusive	any	Figure 2 notes, page 19	age_min, age_max
+Employment	full time and part time	any list of codes	Figure 2 notes, page 19	employment_kept
+Weights	the wave's survey weight; blank or non-positive weight left out and counted	none (tests only)	page 8; Figure 2 notes: "the observations are weighted"	weights
+Waves	2024Q2, 2025Q2, 2025Q3, 2025Q4, 2026Q1; headline 2026Q1	any	Figure 2; page 10	ai_waves, headline_wave
+Column names and codes of the real file	ours, except Q619A	the names in the real file	only Q619A is named (Table 4 notes)	columns, party_codes, employment_kept

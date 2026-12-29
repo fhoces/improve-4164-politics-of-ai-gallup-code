@@ -1,0 +1,7 @@
+# Second tiny file, added by the second check (29 December 2026). Shares worked out by hand, default settings. Not targets of the paper.
+# 2026Q1 R = N (Independent, earlier R in a history row that is itself outside the sample, 1, w2) + P (part time, 0, w1) = 2/3; O negative weight: out.
+# 2026Q1 D = Q (0, w3) = 0; M at 2026Q1 answers Other party: dropped, never allocated. 2025Q4 D = M (0, w1).
+scenario	wave	group	share_often_pct
+default	2025Q4	Democrat	0.000000
+default	2026Q1	Democrat	0.000000
+default	2026Q1	Republican	66.666667

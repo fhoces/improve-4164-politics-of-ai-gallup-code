@@ -1,0 +1,60 @@
+{
+  "_note": "Every open choice of the paper is a switch here, with its place in the paper. NBER Working Paper 34813, revised March 2026. Defaults are those frozen in log/frozen.txt.",
+  "columns": {
+    "person": "person_id",
+    "wave": "wave",
+    "party": "party",
+    "ai_use": "Q619A",
+    "age": "age",
+    "employment": "employment",
+    "weight": "weight",
+    "_where": "Only Q619A is named in the paper (Table 4 notes, page 26); the other names are ours and must be set to the names in the real file."
+  },
+  "wave_order": {
+    "value": ["2023Q2", "2023Q4", "2024Q2", "2025Q2", "2025Q3", "2025Q4", "2026Q1"],
+    "_where": "Time order of every wave in the file. Earlier waves without the AI item count for party history only (page 9)."
+  },
+  "ai_waves": {
+    "value": ["2024Q2", "2025Q2", "2025Q3", "2025Q4", "2026Q1"],
+    "_where": "Waves of Figure 2, page 19."
+  },
+  "headline_wave": {"value": "2026Q1", "_where": "Abstract; page 10; Figure 2."},
+  "party_codes": {
+    "republican": "1", "democrat": "2", "independent": "3",
+    "_where": "Footnote 6, page 9. Other party and Don't know are any other code."
+  },
+  "independent_lookback": {
+    "value": "most_recent_earlier",
+    "options": ["most_recent_earlier", "previous_wave_only"],
+    "_where": "Page 9: 'based on their most recent non-Independent affiliation in period t-1'."
+  },
+  "other_party": {
+    "value": "drop",
+    "options": ["drop"],
+    "_where": "Page 9: 'We restrict responses to those who report Republican or Democrat'."
+  },
+  "independents_own_group": {
+    "value": false,
+    "_where": "false: Figure 2 (headline). true: Figure A.2, page 29, Independents as their own group."
+  },
+  "ai_use_codes": {
+    "often": ["1", "2"],
+    "answers": ["1", "2", "3", "4", "5", "6", "7"],
+    "_where": "Page 8 and Table 4 notes, page 26: 1 daily, 2 a few times a week, 3 a few times a month, 4 a few times a year, 5 once a year, 6 less often than once a year, 7 never. Any other non-blank code is treated as don't know or refused."
+  },
+  "dont_know_in_base": {
+    "value": true,
+    "_where": "Table 4 notes: '1 if ... categories 1-2 and 0 otherwise'; page 8 scale 'Never/Other=0'. Blank is always left out."
+  },
+  "age_min": {"value": 25, "_where": "Figure 2 notes, page 19: ages 25-65."},
+  "age_max": {"value": 65, "_where": "Figure 2 notes, page 19: ages 25-65."},
+  "employment_kept": {
+    "value": ["1", "2"],
+    "_where": "Figure 2 notes: 'full and part time workers'. Codes: 1 full time, 2 part time (ours)."
+  },
+  "weights": {
+    "value": "survey",
+    "options": ["survey", "none"],
+    "_where": "Page 8 and Figure 2 notes: 'the observations are weighted'. 'none' is for tests."
+  }
+}

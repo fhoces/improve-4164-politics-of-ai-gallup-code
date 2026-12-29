@@ -1,0 +1,21 @@
+# Shares (percent) worked out by hand from tiny.csv, one block per scenario. Not targets of the paper.
+# default: 2026Q1 R = A(1,w2)+D(0,w1.5)+F(dk=0,w1)+J(Indep., earlier R, 1,w2) = 4/6.5; D = B(0,w1)+C(Indep., earlier D skipping an Indep. row, 1,w3) = 3/4; E age 22, G other party, H blank answer, I not employed, K Indep. with no earlier R/D, L blank weight: all out.
+# 2025Q4: J R answer code 4 = 0; D Indep. with only a later R answer: dropped; C blank answer.
+scenario	wave	group	share_often_pct
+default	2025Q4	Republican	0.000000
+default	2026Q1	Democrat	75.000000
+default	2026Q1	Republican	61.538462
+previous_wave_only	2025Q4	Republican	0.000000
+previous_wave_only	2026Q1	Democrat	0.000000
+previous_wave_only	2026Q1	Republican	61.538462
+dk_out	2025Q4	Republican	0.000000
+dk_out	2026Q1	Democrat	75.000000
+dk_out	2026Q1	Republican	72.727273
+own_group	2025Q4	Independent	100.000000
+own_group	2025Q4	Republican	0.000000
+own_group	2026Q1	Democrat	0.000000
+own_group	2026Q1	Independent	100.000000
+own_group	2026Q1	Republican	44.444444
+unweighted	2025Q4	Republican	0.000000
+unweighted	2026Q1	Democrat	66.666667
+unweighted	2026Q1	Republican	50.000000
