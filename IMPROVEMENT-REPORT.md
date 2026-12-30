@@ -5,8 +5,8 @@
 | Study | The Politics of AI |
 | Authors | Nicholas Bloom and Christos Makridis, 2026 |
 | Version used | NBER Working Paper 34813, February 2026, revised March 2026 (37 pages), https://www.nber.org/papers/w34813 |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code for the chain to the main result, written from the paper; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code for the chain to the main result, written from the paper; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 3.65 dollars at API list prices: 2.03 for the searches, the code and its checks and 1.62 for the second check and this repository |
